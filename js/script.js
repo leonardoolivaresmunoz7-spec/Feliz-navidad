@@ -8,8 +8,24 @@ const usbScreen = document.getElementById("usb-screen");
 const desktopScreen = document.getElementById("desktop-screen");
 const canvas = document.getElementById("flower-canvas");
 
+const isMobileViewport = () => window.matchMedia("(max-width: 768px)").matches;
+
 let introStopped = false;
 let introAnimId = null;
+
+function closeAllWindows() {
+  document.querySelectorAll(".xp-window").forEach((win) => {
+    win.style.display = "none";
+    const video = win.querySelector("video");
+    if (video) video.pause();
+  });
+  const ytIframe = document.getElementById("yt-iframe");
+  if (ytIframe) ytIframe.src = "";
+  const voiceAudio = document.getElementById("voice-audio");
+  if (voiceAudio) voiceAudio.pause();
+  const tabs = document.getElementById("taskbar-tabs");
+  if (tabs) tabs.innerHTML = "";
+}
 
 function goToUsbScreen() {
   if (introStopped) return;
@@ -19,10 +35,10 @@ function goToUsbScreen() {
   usbScreen.classList.add("active");
 }
 
-document.getElementById("skip-intro-btn").addEventListener("click", goToUsbScreen);
+document.getElementById("skip-intro-btn")?.addEventListener("click", goToUsbScreen);
 
 (function initIntro3D() {
-  if (typeof THREE === "undefined") {
+  if (!canvas || typeof THREE === "undefined") {
     setTimeout(goToUsbScreen, 4000);
     return;
   }
@@ -30,17 +46,18 @@ document.getElementById("skip-intro-btn").addEventListener("click", goToUsbScree
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x060508, 0.04);
 
-  const camera = new THREE.PerspectiveCamera(
-    40,
-    window.innerWidth / window.innerHeight,
-    0.1,
-    100
-  );
+  const getViewportSize = () => ({
+    w: window.innerWidth || document.documentElement.clientWidth,
+    h: window.innerHeight || document.documentElement.clientHeight,
+  });
+
+  const initialSize = getViewportSize();
+  const camera = new THREE.PerspectiveCamera(40, initialSize.w / initialSize.h, 0.1, 100);
   camera.position.set(0, 0.35, 11.2);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(initialSize.w, initialSize.h);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
   scene.add(new THREE.AmbientLight(0xffe6f2, 0.85));
 
@@ -225,76 +242,13 @@ document.getElementById("skip-intro-btn").addEventListener("click", goToUsbScree
     }
   }
 
-  addStarLily({
-    pos: [0.0, 1.35, 0.75],
-    rot: [-0.15, 0.05, 0.12],
-    scale: 1.05,
-    petalOuter: 0x8f3366,
-    petalInner: 0xc9699b,
-    throat: 0xf7d9ea,
-    speckle: 0x45122d,
-    delay: 0.24,
-  });
-  addStarLily({
-    pos: [-1.18, 1.65, 0.55],
-    rot: [-0.12, 0.35, 0.38],
-    scale: 0.94,
-    petalOuter: 0x7e2a59,
-    petalInner: 0xb8598d,
-    throat: 0xf2cde2,
-    speckle: 0x3b0f27,
-    delay: 0.28,
-  });
-  addStarLily({
-    pos: [1.22, 1.55, 0.58],
-    rot: [-0.1, -0.34, -0.32],
-    scale: 0.96,
-    petalOuter: 0x893062,
-    petalInner: 0xc26397,
-    throat: 0xf5d4e7,
-    speckle: 0x3e1029,
-    delay: 0.29,
-  });
-  addStarLily({
-    pos: [-0.55, 2.35, 0.25],
-    rot: [-0.24, 0.2, 0.22],
-    scale: 0.82,
-    petalOuter: 0x742552,
-    petalInner: 0xab4f83,
-    throat: 0xebd0e1,
-    speckle: 0x360d24,
-    delay: 0.33,
-  });
-  addStarLily({
-    pos: [0.68, 2.28, 0.3],
-    rot: [-0.22, -0.22, -0.18],
-    scale: 0.84,
-    petalOuter: 0x7d2958,
-    petalInner: 0xb5578b,
-    throat: 0xefd5e5,
-    speckle: 0x380e25,
-    delay: 0.34,
-  });
-  addStarLily({
-    pos: [-2.05, 0.62, 0.82],
-    rot: [-0.05, 0.55, 0.62],
-    scale: 0.86,
-    petalOuter: 0xd8ccd2,
-    petalInner: 0xf7f1f4,
-    throat: 0xc7e096,
-    speckle: 0x8f6b7d,
-    delay: 0.31,
-  });
-  addStarLily({
-    pos: [2.1, 0.58, 0.82],
-    rot: [-0.05, -0.52, -0.58],
-    scale: 0.86,
-    petalOuter: 0xd8ccd2,
-    petalInner: 0xf7f1f4,
-    throat: 0xc7e096,
-    speckle: 0x8f6b7d,
-    delay: 0.32,
-  });
+  addStarLily({ pos: [0.0, 1.35, 0.75], rot: [-0.15, 0.05, 0.12], scale: 1.05, petalOuter: 0x8f3366, petalInner: 0xc9699b, throat: 0xf7d9ea, speckle: 0x45122d, delay: 0.24 });
+  addStarLily({ pos: [-1.18, 1.65, 0.55], rot: [-0.12, 0.35, 0.38], scale: 0.94, petalOuter: 0x7e2a59, petalInner: 0xb8598d, throat: 0xf2cde2, speckle: 0x3b0f27, delay: 0.28 });
+  addStarLily({ pos: [1.22, 1.55, 0.58], rot: [-0.1, -0.34, -0.32], scale: 0.96, petalOuter: 0x893062, petalInner: 0xc26397, throat: 0xf5d4e7, speckle: 0x3e1029, delay: 0.29 });
+  addStarLily({ pos: [-0.55, 2.35, 0.25], rot: [-0.24, 0.2, 0.22], scale: 0.82, petalOuter: 0x742552, petalInner: 0xab4f83, throat: 0xebd0e1, speckle: 0x360d24, delay: 0.33 });
+  addStarLily({ pos: [0.68, 2.28, 0.3], rot: [-0.22, -0.22, -0.18], scale: 0.84, petalOuter: 0x7d2958, petalInner: 0xb5578b, throat: 0xefd5e5, speckle: 0x380e25, delay: 0.34 });
+  addStarLily({ pos: [-2.05, 0.62, 0.82], rot: [-0.05, 0.55, 0.62], scale: 0.86, petalOuter: 0xd8ccd2, petalInner: 0xf7f1f4, throat: 0xc7e096, speckle: 0x8f6b7d, delay: 0.31 });
+  addStarLily({ pos: [2.1, 0.58, 0.82], rot: [-0.05, -0.52, -0.58], scale: 0.86, petalOuter: 0xd8ccd2, petalInner: 0xf7f1f4, throat: 0xc7e096, speckle: 0x8f6b7d, delay: 0.32 });
 
   const boxGeo = new THREE.BoxGeometry(voxelSize, voxelSize, voxelSize);
   const instanced = new THREE.InstancedMesh(
@@ -350,15 +304,17 @@ document.getElementById("skip-intro-btn").addEventListener("click", goToUsbScree
 
   let mouseX = 0;
   let mouseY = 0;
-  window.addEventListener("mousemove", (e) => {
-    mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-    mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-  });
+  window.addEventListener("pointermove", (e) => {
+    const { w, h } = getViewportSize();
+    mouseX = (e.clientX / w - 0.5) * 2;
+    mouseY = (e.clientY / h - 0.5) * 2;
+  }, { passive: true });
 
   window.addEventListener("resize", () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
+    const { w, h } = getViewportSize();
+    camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(w, h);
   });
 
   const DURATION_MS = 16000;
@@ -419,14 +375,14 @@ document.getElementById("skip-intro-btn").addEventListener("click", goToUsbScree
     }
 
     if (t > 0.44 && t < 0.95) {
-      introText.classList.add("visible");
+      introText?.classList.add("visible");
     } else if (t >= 0.95) {
-      introText.classList.remove("visible");
+      introText?.classList.remove("visible");
     }
 
     bouquetGroup.rotation.y = Math.sin(t * Math.PI * 2) * 0.22 + mouseX * 0.2;
     bouquetGroup.rotation.x = -mouseY * 0.12;
-    camera.position.z = 11.2 - Math.sin(t * Math.PI) * 0.85;
+    camera.position.z = (isMobileViewport() ? 13.4 : 11.2) - Math.sin(t * Math.PI) * 0.85;
 
     renderer.render(scene, camera);
 
@@ -440,45 +396,106 @@ document.getElementById("skip-intro-btn").addEventListener("click", goToUsbScree
   introAnimId = requestAnimationFrame(renderFrame);
 })();
 
-/* ==================== 2. MONITOR + USB DRAG & DROP ==================== */
+/* ==================== 2. MONITOR + USB DRAG & DROP (PC + TÁCTIL) ==================== */
 const usbStick = document.getElementById("usb-stick");
 const dropzone = document.getElementById("monitor-dropzone");
 const monitorScreen = document.getElementById("monitor-screen");
 const bootText = document.getElementById("monitor-boot-text");
 
+let usbBooted = false;
+
 function insertUsbAndBoot() {
-  usbStick.style.opacity = "0";
-  usbStick.style.pointerEvents = "none";
-  monitorScreen.classList.add("booting");
-  bootText.textContent = "loading memories...";
+  if (usbBooted) return;
+  usbBooted = true;
+  if (usbStick) {
+    usbStick.style.opacity = "0";
+    usbStick.style.pointerEvents = "none";
+    usbStick.style.transform = "";
+  }
+  monitorScreen?.classList.add("booting");
+  if (bootText) bootText.textContent = "loading memories...";
 
   setTimeout(() => {
-    usbScreen.classList.remove("active");
-    desktopScreen.classList.add("active");
+    closeAllWindows();
+    usbScreen?.classList.remove("active");
+    desktopScreen?.classList.add("active");
     updateTaskbar();
   }, 1200);
 }
 
-usbStick.addEventListener("dragstart", (e) => {
-  e.dataTransfer.setData("text/plain", "usb");
+usbStick?.addEventListener("dragstart", (e) => {
+  e.dataTransfer?.setData("text/plain", "usb");
 });
 
-dropzone.addEventListener("dragover", (e) => {
+dropzone?.addEventListener("dragover", (e) => {
   e.preventDefault();
   dropzone.classList.add("drag-over");
 });
 
-dropzone.addEventListener("dragleave", () => {
+dropzone?.addEventListener("dragleave", () => {
   dropzone.classList.remove("drag-over");
 });
 
-dropzone.addEventListener("drop", (e) => {
+dropzone?.addEventListener("drop", (e) => {
   e.preventDefault();
   dropzone.classList.remove("drag-over");
   insertUsbAndBoot();
 });
 
-usbStick.addEventListener("click", insertUsbAndBoot);
+// Arrastre táctil / pointer para celular
+let pointerDraggingUsb = false;
+let usbStartX = 0;
+let usbStartY = 0;
+let usbMoved = false;
+
+usbStick?.addEventListener("pointerdown", (e) => {
+  if (e.pointerType === "mouse" && e.button !== 0) return;
+  pointerDraggingUsb = true;
+  usbMoved = false;
+  usbStartX = e.clientX;
+  usbStartY = e.clientY;
+  usbStick.setPointerCapture?.(e.pointerId);
+});
+
+usbStick?.addEventListener("pointermove", (e) => {
+  if (!pointerDraggingUsb || usbBooted) return;
+  const dx = e.clientX - usbStartX;
+  const dy = e.clientY - usbStartY;
+  if (Math.hypot(dx, dy) > 8) usbMoved = true;
+  usbStick.style.transform = `translate(${dx}px, ${dy}px)`;
+
+  const dropRect = dropzone?.getBoundingClientRect();
+  if (dropRect) {
+    const over =
+      e.clientX >= dropRect.left - 24 &&
+      e.clientX <= dropRect.right + 24 &&
+      e.clientY >= dropRect.top - 24 &&
+      e.clientY <= dropRect.bottom + 24;
+    dropzone.classList.toggle("drag-over", over);
+  }
+});
+
+const finishUsbPointer = (e) => {
+  if (!pointerDraggingUsb) return;
+  pointerDraggingUsb = false;
+  const dropRect = dropzone?.getBoundingClientRect();
+  const droppedOnMonitor =
+    dropRect &&
+    e.clientX >= dropRect.left - 24 &&
+    e.clientX <= dropRect.right + 24 &&
+    e.clientY >= dropRect.top - 24 &&
+    e.clientY <= dropRect.bottom + 24;
+
+  dropzone?.classList.remove("drag-over");
+  if (usbStick) usbStick.style.transform = "";
+
+  if (droppedOnMonitor || !usbMoved) {
+    insertUsbAndBoot();
+  }
+};
+
+usbStick?.addEventListener("pointerup", finishUsbPointer);
+usbStick?.addEventListener("pointercancel", finishUsbPointer);
 
 /* ==================== 3. ESCRITORIO Y VENTANAS (DENTRO DEL CRT) ==================== */
 let topZ = 20;
@@ -494,7 +511,7 @@ if (ytExternalLink && YOUTUBE_VIDEO_ID !== "ID_DEL_VIDEO") {
 function loadYouTube() {
   if (!ytIframe) return;
   if (!ytIframe.src && YOUTUBE_VIDEO_ID && YOUTUBE_VIDEO_ID !== "ID_DEL_VIDEO") {
-    ytIframe.src = `https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO_ID}?rel=0`;
+    ytIframe.src = `https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO_ID}?rel=0&playsinline=1`;
   }
 }
 
@@ -509,9 +526,18 @@ function bringToFront(win) {
 }
 
 function openWindow(id) {
+  if (isMobileViewport()) {
+    document.querySelectorAll(".xp-window").forEach((w) => {
+      if (w.id !== id) {
+        w.style.display = "none";
+        if (w.id === "win-song") stopYouTube();
+        if (w.id === "win-voice" && voiceAudio) voiceAudio.pause();
+      }
+    });
+  }
   const win = document.getElementById(id);
   if (!win) return;
-  win.style.display = "block";
+  win.style.display = "flex";
   bringToFront(win);
   if (id === "win-song") {
     if (voiceAudio && !voiceAudio.paused) voiceAudio.pause();
@@ -538,14 +564,16 @@ document.querySelectorAll(".close-btn").forEach((btn) => {
 });
 
 document.querySelectorAll(".xp-window").forEach((win) => {
-  win.addEventListener("mousedown", () => bringToFront(win));
+  win.addEventListener("pointerdown", () => bringToFront(win));
   const titlebar = win.querySelector(".window-titlebar");
+  if (!titlebar) return;
+
   let dragging = false;
   let offsetX = 0;
   let offsetY = 0;
 
-  titlebar.addEventListener("mousedown", (e) => {
-    if (e.target.closest("button")) return;
+  titlebar.addEventListener("pointerdown", (e) => {
+    if (isMobileViewport() || e.target.closest("button")) return;
     dragging = true;
     const rect = crtDisplay.getBoundingClientRect();
     offsetX = e.clientX - rect.left - win.offsetLeft;
@@ -553,8 +581,8 @@ document.querySelectorAll(".xp-window").forEach((win) => {
     bringToFront(win);
   });
 
-  window.addEventListener("mousemove", (e) => {
-    if (!dragging || !crtDisplay) return;
+  window.addEventListener("pointermove", (e) => {
+    if (!dragging || !crtDisplay || isMobileViewport()) return;
     const rect = crtDisplay.getBoundingClientRect();
     const taskbarHeight = 36;
     const topBarHeight = 26;
@@ -571,22 +599,23 @@ document.querySelectorAll(".xp-window").forEach((win) => {
     win.style.top = nextY + "px";
   });
 
-  window.addEventListener("mouseup", () => {
+  window.addEventListener("pointerup", () => {
     dragging = false;
   });
 });
 
 function updateTaskbar() {
   const tabs = document.getElementById("taskbar-tabs");
+  if (!tabs) return;
   tabs.innerHTML = "";
   document.querySelectorAll(".xp-window").forEach((win) => {
-    if (win.style.display !== "none") {
+    if (win.style.display && win.style.display !== "none") {
       const tab = document.createElement("button");
       tab.className = "task-tab";
       tab.type = "button";
       tab.textContent = win.querySelector(".window-titlebar span").textContent;
       tab.addEventListener("click", () => {
-        win.style.display = "block";
+        win.style.display = "flex";
         bringToFront(win);
       });
       tabs.appendChild(tab);
@@ -595,8 +624,10 @@ function updateTaskbar() {
 }
 
 function updateClock() {
+  const clock = document.getElementById("taskbar-clock");
+  if (!clock) return;
   const now = new Date();
-  document.getElementById("taskbar-clock").textContent = now.toLocaleTimeString([], {
+  clock.textContent = now.toLocaleTimeString([], {
     hour: "2-digit",
     minute: "2-digit",
   });
@@ -604,9 +635,12 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 30000);
 
-document.getElementById("start-btn").addEventListener("click", () => {
+document.getElementById("start-btn")?.addEventListener("click", () => {
   openWindow("win-letter");
 });
+
+// Garantía inicial: nada abierto al cargar
+closeAllWindows();
 
 /* ==================== 4. GALERÍA DE FOTOS (PLACEHOLDERS) ==================== */
 const photos = [
@@ -633,42 +667,44 @@ photos.forEach((p, idx) => {
     : `<div class="thumb-placeholder">Foto ${idx + 1}</div>`;
   card.innerHTML = `${thumbHtml}<small>${p.name}</small>`;
   card.addEventListener("click", () => showPhoto(idx));
-  photoGrid.appendChild(card);
+  photoGrid?.appendChild(card);
 });
 
 function showPhoto(idx) {
   currentPhotoIndex = (idx + photos.length) % photos.length;
   const p = photos[currentPhotoIndex];
-  photoGrid.classList.add("hidden");
-  photoViewer.classList.remove("hidden");
-  photoTitle.textContent = p.name;
+  photoGrid?.classList.add("hidden");
+  photoViewer?.classList.remove("hidden");
+  if (photoTitle) photoTitle.textContent = p.name;
 
-  if (p.src) {
-    photoFrame.innerHTML = `<img src="${p.src}" alt="${p.name}" style="max-width:100%;max-height:100%;border-radius:4px;object-fit:contain;" />`;
-  } else {
-    photoFrame.innerHTML = `<span id="photo-placeholder-text">${p.name} — ${p.caption}</span>`;
+  if (photoFrame) {
+    photoFrame.innerHTML = p.src
+      ? `<img src="${p.src}" alt="${p.name}" style="max-width:100%;max-height:100%;border-radius:4px;object-fit:contain;" />`
+      : `<span id="photo-placeholder-text">${p.name} — ${p.caption}</span>`;
   }
 
-  photoCounter.textContent = `${currentPhotoIndex + 1} / ${photos.length}`;
+  if (photoCounter) photoCounter.textContent = `${currentPhotoIndex + 1} / ${photos.length}`;
 }
 
-document.getElementById("back-to-grid-btn").addEventListener("click", () => {
-  photoViewer.classList.add("hidden");
-  photoGrid.classList.remove("hidden");
-  photoTitle.textContent = "Fotos";
+document.getElementById("back-to-grid-btn")?.addEventListener("click", () => {
+  photoViewer?.classList.add("hidden");
+  photoGrid?.classList.remove("hidden");
+  if (photoTitle) photoTitle.textContent = "Fotos";
 });
-document.getElementById("prev-photo-btn").addEventListener("click", () => showPhoto(currentPhotoIndex - 1));
-document.getElementById("next-photo-btn").addEventListener("click", () => showPhoto(currentPhotoIndex + 1));
+document.getElementById("prev-photo-btn")?.addEventListener("click", () => showPhoto(currentPhotoIndex - 1));
+document.getElementById("next-photo-btn")?.addEventListener("click", () => showPhoto(currentPhotoIndex + 1));
 
 /* ==================== 5. NOTA DE VOZ Y MAPA ==================== */
 const waveform = document.getElementById("waveform");
 const bars = [];
-for (let i = 0; i < 24; i++) {
-  const bar = document.createElement("div");
-  bar.className = "wave-bar";
-  bar.style.height = 8 + Math.random() * 22 + "px";
-  waveform.appendChild(bar);
-  bars.push(bar);
+if (waveform) {
+  for (let i = 0; i < 24; i++) {
+    const bar = document.createElement("div");
+    bar.className = "wave-bar";
+    bar.style.height = 8 + Math.random() * 22 + "px";
+    waveform.appendChild(bar);
+    bars.push(bar);
+  }
 }
 
 const playVoiceBtn = document.getElementById("play-voice-btn");
@@ -683,13 +719,15 @@ function formatAudioTime(sec) {
 
 if (voiceAudio) {
   voiceAudio.addEventListener("loadedmetadata", () => {
-    voiceTime.textContent = `0:00 / ${formatAudioTime(voiceAudio.duration)}`;
+    if (voiceTime) voiceTime.textContent = `0:00 / ${formatAudioTime(voiceAudio.duration)}`;
   });
 
   voiceAudio.addEventListener("timeupdate", () => {
     const dur = voiceAudio.duration || 1;
     const ratio = voiceAudio.currentTime / dur;
-    voiceTime.textContent = `${formatAudioTime(voiceAudio.currentTime)} / ${formatAudioTime(voiceAudio.duration)}`;
+    if (voiceTime) {
+      voiceTime.textContent = `${formatAudioTime(voiceAudio.currentTime)} / ${formatAudioTime(voiceAudio.duration)}`;
+    }
     bars.forEach((b, i) => {
       const active = i < ratio * bars.length;
       b.classList.toggle("active", active);
@@ -700,20 +738,20 @@ if (voiceAudio) {
   });
 
   voiceAudio.addEventListener("play", () => {
-    playVoiceBtn.textContent = "❚❚";
+    if (playVoiceBtn) playVoiceBtn.textContent = "❚❚";
     stopYouTube();
   });
 
   voiceAudio.addEventListener("pause", () => {
-    playVoiceBtn.textContent = "▶";
+    if (playVoiceBtn) playVoiceBtn.textContent = "▶";
   });
 
   voiceAudio.addEventListener("ended", () => {
-    playVoiceBtn.textContent = "▶";
+    if (playVoiceBtn) playVoiceBtn.textContent = "▶";
     bars.forEach((b) => b.classList.remove("active"));
   });
 
-  playVoiceBtn.addEventListener("click", () => {
+  playVoiceBtn?.addEventListener("click", () => {
     if (voiceAudio.paused) {
       voiceAudio.play().catch(() => {});
     } else {
@@ -722,6 +760,6 @@ if (voiceAudio) {
   });
 }
 
-document.getElementById("map-pin-btn").addEventListener("click", () => {
-  document.getElementById("map-card").classList.toggle("hidden");
+document.getElementById("map-pin-btn")?.addEventListener("click", () => {
+  document.getElementById("map-card")?.classList.toggle("hidden");
 });

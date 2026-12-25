@@ -1,4 +1,4 @@
-* {
+- {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -8,9 +8,11 @@ body {
   font-family: "Courier New", Courier, monospace;
   overflow: hidden;
   height: 100vh;
+  height: 100dvh;
   width: 100vw;
   background: #0d0d10;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .screen {
@@ -18,17 +20,22 @@ body {
   inset: 0;
   display: none;
   opacity: 0;
-  transition: opacity 0.8s ease;
+  transition: opacity 0.6s ease;
 }
 
 .screen.active {
-  display: block;
+  display: flex;
   opacity: 1;
 }
 
 /* ==================== PANTALLA 1: INTRO 3D ==================== */
 #intro-screen {
+  display: none;
   background: radial-gradient(circle at 50% 45%, #19131d 0%, #09080c 68%, #040406 100%);
+}
+
+#intro-screen.active {
+  display: block;
 }
 
 #intro-screen::after {
@@ -80,7 +87,7 @@ body {
 
 .ghost-btn {
   position: absolute;
-  bottom: 20px;
+  bottom: max(20px, env(safe-area-inset-bottom));
   right: 20px;
   background: rgba(255, 255, 255, 0.08);
   color: #ddd;
@@ -114,7 +121,8 @@ body {
 
 .usb-header {
   text-align: center;
-  margin-top: 38px;
+  margin-top: max(24px, env(safe-area-inset-top));
+  padding: 0 12px;
 }
 
 .small-subtitle {
@@ -194,6 +202,8 @@ body {
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
   z-index: 2;
   font-size: 0.9rem;
+  text-align: center;
+  padding: 0 8px;
 }
 
 .monitor-controls {
@@ -234,6 +244,7 @@ body {
   flex-direction: column;
   align-items: center;
   cursor: grab;
+  touch-action: none;
   transition: transform 0.25s ease;
 }
 
@@ -305,11 +316,13 @@ body {
   margin-top: 16px;
   font-size: 0.85rem;
   font-weight: bold;
+  text-align: center;
 }
 
 .usb-hint {
   font-size: 0.72rem;
   color: #9e7d88;
+  text-align: center;
 }
 
 .desk-table {
@@ -319,7 +332,7 @@ body {
   border-top: 3px solid #e0b39e;
 }
 
-/* ==================== PANTALLA 3: COMPUTADORA GRANDE + FONDO DE IMAGEN ==================== */
+/* ==================== PANTALLA 3: COMPUTADORA GRANDE ==================== */
 #desktop-screen {
   background: url("../imagenes/fondo.jpg") center center / cover no-repeat;
   display: none;
@@ -341,6 +354,7 @@ body {
   align-items: flex-end;
   justify-content: center;
   width: 100%;
+  height: 100%;
   padding: 10px 14px 0;
 }
 
@@ -374,6 +388,7 @@ body {
 .crt-display {
   position: relative;
   flex: 1;
+  min-height: 0;
   width: 100%;
   border-radius: 18px;
   border: 8px solid #c8b8a6;
@@ -489,22 +504,6 @@ body {
   display: none;
 }
 
-.hill-back {
-  width: 130%;
-  height: 44%;
-  left: -15%;
-  bottom: 0;
-  background: linear-gradient(180deg, #c2e58e 0%, #98cd62 100%);
-}
-
-.hill-front {
-  width: 120%;
-  height: 30%;
-  left: 10%;
-  bottom: -4%;
-  background: linear-gradient(180deg, #a8dc6d 0%, #7eb84c 100%);
-}
-
 .top-bar-label {
   position: relative;
   z-index: 2;
@@ -557,9 +556,17 @@ body {
 }
 
 /* ==================== VENTANAS ESTILO WINDOWS XP (ROSA PASTEL) ==================== */
+#windows-layer {
+  position: absolute;
+  inset: 0 0 36px 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
 .xp-window {
   position: absolute;
   display: none;
+  flex-direction: column;
   background: #fff4f8;
   border: 3px solid #d98fb0;
   border-top: 0;
@@ -567,9 +574,16 @@ body {
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.7),
     2px 4px 12px rgba(95, 45, 68, 0.28);
-  z-index: 10;
+  z-index: 25;
   max-width: 92%;
+  max-height: 100%;
   font-family: "Tahoma", "Verdana", sans-serif;
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+.xp-window.open {
+  display: flex;
 }
 
 .window-titlebar {
@@ -593,6 +607,7 @@ body {
   text-shadow: 1px 1px 1px rgba(105, 38, 68, 0.65);
   cursor: move;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  flex-shrink: 0;
 }
 
 .window-controls {
@@ -617,30 +632,11 @@ body {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.65),
     0 1px 2px rgba(0, 0, 0, 0.2);
-  background: linear-gradient(
-    180deg,
-    #f7d0e1 0%,
-    #df93b5 45%,
-    #c96f98 100%
-  );
-}
-
-.win-btn:hover {
-  filter: brightness(1.08);
-}
-
-.win-btn:active {
-  filter: brightness(0.92);
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
+  background: linear-gradient(180deg, #f7d0e1 0%, #df93b5 45%, #c96f98 100%);
 }
 
 .win-btn.close-btn {
-  background: linear-gradient(
-    180deg,
-    #f5a3b8 0%,
-    #e06082 45%,
-    #c94065 100%
-  );
+  background: linear-gradient(180deg, #f5a3b8 0%, #e06082 45%, #c94065 100%);
 }
 
 .window-content {
@@ -651,9 +647,11 @@ body {
   background: #fff7fa;
   border: 1px solid #ecc6d7;
   margin: 0 2px 2px 2px;
-  max-height: 400px;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 
 .letter-content p {
@@ -691,19 +689,8 @@ body {
   background: linear-gradient(180deg, #ffffff 0%, #fce8f0 70%, #f0c9da 100%);
   box-shadow: inset 0 1px 0 #fff;
   cursor: pointer;
-  text-decoration: none;
 }
 
-.retro-btn:hover {
-  border-color: #d96f9b;
-  box-shadow: inset 0 0 0 1px #f3a6c4;
-}
-
-.retro-btn:active {
-  background: linear-gradient(180deg, #f0c9da 0%, #fce8f0 100%);
-}
-
-/* Galería de fotos (placeholders) */
 .photo-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -719,26 +706,12 @@ body {
   border-radius: 4px;
 }
 
-.photo-thumb:hover {
-  border-color: #d6769c;
-  background: #fff0f6;
-}
-
-.thumb-placeholder {
-  height: 70px;
-  background: repeating-linear-gradient(
-    45deg,
-    #f9e6ee,
-    #f9e6ee 8px,
-    #f2d5e2 8px,
-    #f2d5e2 16px
-  );
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.68rem;
-  color: #8f6374;
-  margin-bottom: 4px;
+.photo-thumb img {
+  width: 100%;
+  height: 76px;
+  object-fit: cover;
+  border-radius: 3px;
+  display: block;
 }
 
 .photo-viewer.hidden,
@@ -747,7 +720,7 @@ body {
 }
 
 .photo-frame {
-  height: 220px;
+  min-height: 200px;
   background: #232024;
   color: #e6d5dc;
   display: flex;
@@ -755,17 +728,24 @@ body {
   justify-content: center;
   border-radius: 4px;
   margin-bottom: 10px;
-  padding: 12px;
+  padding: 10px;
   text-align: center;
+}
+
+.photo-frame img {
+  max-width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 4px;
 }
 
 .viewer-controls {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
 }
 
-/* ==================== VENTANA DE VIDEO (MP4 LOCAL) ==================== */
 .song-note {
   margin-bottom: 10px;
   font-size: 0.82rem;
@@ -781,18 +761,15 @@ body {
   border: 1px solid #dfb6c6;
 }
 
-.yt-player-wrap iframe,
 .yt-player-wrap video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  border: 0;
-  object-fit: cover;
+  object-fit: contain;
   background: #000;
 }
 
-/* Nota de voz */
 .voice-content {
   display: flex;
   flex-direction: column;
@@ -814,10 +791,12 @@ body {
   color: #fff;
   font-size: 0.9rem;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .waveform {
   flex: 1;
+  min-width: 0;
   height: 34px;
   display: flex;
   align-items: center;
@@ -838,9 +817,9 @@ body {
 .voice-time {
   font-size: 0.72rem;
   color: #7c5666;
+  white-space: nowrap;
 }
 
-/* Mapa */
 .fake-map {
   position: relative;
   min-height: 220px;
@@ -848,9 +827,11 @@ body {
   border: 1px solid #c9d6be;
   border-radius: 4px;
   display: flex;
-  align-items: flex-start;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
   padding: 10px;
+  gap: 8px;
 }
 
 .map-pin {
@@ -868,12 +849,7 @@ body {
 }
 
 .map-card {
-  position: relative;
   width: 100%;
-  margin-top: 36px;
-  max-height: 320px;
-  overflow-y: auto;
-  overflow-x: hidden;
   background: #fff7fa;
   border: 1px solid #d9a7ba;
   border-radius: 6px;
@@ -884,27 +860,13 @@ body {
   font-size: 0.75rem;
 }
 
-.map-card-img {
-  width: 100%;
-  height: auto;
-  min-height: 120px;
-  max-height: 230px;
-  background: #23181e;
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  margin-bottom: 4px;
-}
-
 .map-card-img img {
   display: block;
   width: 100%;
-  height: auto;
-  max-height: 230px;
+  max-height: 210px;
   object-fit: contain;
   border-radius: 4px;
+  background: #23181e;
 }
 
 .plans-list {
@@ -914,7 +876,7 @@ body {
   gap: 6px;
 }
 
-/* ==================== BARRA DE TAREAS ESTILO XP ==================== */
+/* ==================== BARRA DE TAREAS ==================== */
 .taskbar {
   height: 36px;
   background: linear-gradient(
@@ -931,40 +893,27 @@ body {
   gap: 8px;
   padding: 0 8px 0 0;
   z-index: 1000;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
 .start-btn {
   height: 100%;
-  padding: 0 22px 0 14px;
+  padding: 0 18px 0 14px;
   border: none;
   border-right: 1px solid #5c9933;
   border-radius: 0 14px 14px 0;
-  background: linear-gradient(
-    180deg,
-    #a8e070 0%,
-    #6ec03d 18%,
-    #52a428 55%,
-    #3d8819 100%
-  );
+  background: linear-gradient(180deg, #a8e070 0%, #6ec03d 18%, #52a428 55%, #3d8819 100%);
   color: #fff;
   font-family: "Tahoma", sans-serif;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: bold;
   font-style: italic;
-  text-shadow: 1px 1px 2px rgba(25, 65, 10, 0.65);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    2px 0 6px rgba(0, 0, 0, 0.2);
   cursor: pointer;
-}
-
-.start-btn:hover {
-  filter: brightness(1.06);
+  flex-shrink: 0;
 }
 
 .taskbar-tabs {
   flex: 1;
+  min-width: 0;
   display: flex;
   gap: 6px;
   overflow-x: auto;
@@ -974,35 +923,159 @@ body {
   font-family: "Tahoma", sans-serif;
   font-size: 0.75rem;
   color: #fff;
-  text-shadow: 0 1px 1px rgba(90, 30, 55, 0.5);
-  padding: 4px 12px;
+  padding: 4px 10px;
   border-radius: 3px;
   border: 1px solid #a8567b;
-  background: linear-gradient(
-    180deg,
-    #f2bfd5 0%,
-    #db8cb0 50%,
-    #c66f97 100%
-  );
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  background: linear-gradient(180deg, #f2bfd5 0%, #db8cb0 50%, #c66f97 100%);
   cursor: pointer;
   white-space: nowrap;
 }
 
-.task-tab:hover {
-  filter: brightness(1.08);
+.task-tab.active {
+  outline: 2px solid #fff;
 }
 
 .taskbar-clock {
   font-family: "Tahoma", sans-serif;
   font-size: 0.75rem;
   color: #fff;
-  text-shadow: 0 1px 1px rgba(80, 25, 50, 0.5);
   background: linear-gradient(180deg, #dc8cb0, #bc658c);
   border-left: 1px solid #9e4c71;
   height: 100%;
   display: flex;
   align-items: center;
-  padding: 0 12px;
+  padding: 0 10px;
   margin-right: -8px;
+  flex-shrink: 0;
+}
+
+/* ==================== ADAPTACIÓN MÓVIL CON MARCO CRT VISIBLE ==================== */
+@media (max-width: 768px) {
+  #desktop-screen {
+    padding: 10px 8px env(safe-area-inset-bottom);
+    justify-content: center;
+    align-items: center;
+  }
+
+  .desk-monitor-scene {
+    padding: 0;
+    height: 100%;
+    align-items: center;
+  }
+
+  .crt-assembly {
+    width: 100%;
+    max-width: 430px;
+    height: auto;
+  }
+
+  /* Mantiene el marco crema, bordes redondeados y relieve */
+  .crt-frame {
+    width: 100%;
+    height: min(82dvh, 660px);
+    min-height: 460px;
+    border-radius: 22px 22px 18px 18px;
+    border: 2px solid #cbb8a4;
+    border-bottom: 7px solid #c3b09b;
+    padding: 11px 11px 8px 11px;
+    gap: 6px;
+  }
+
+  .crt-display {
+    border-radius: 14px;
+    border-width: 5px;
+  }
+
+  /* Mantiene la barra inferior de controles y LED verde; solo oculta el pie/soporte */
+  .crt-controls {
+    display: flex;
+    height: 18px;
+    padding: 0 6px;
+  }
+
+  .crt-slot {
+    width: 52px;
+    height: 6px;
+  }
+
+  .crt-btns span {
+    width: 9px;
+    height: 9px;
+  }
+
+  .crt-power-led {
+    width: 10px;
+    height: 10px;
+  }
+
+  .crt-stand-neck,
+  .crt-stand-base,
+  .crt-desk-shadow {
+    display: none;
+  }
+
+  /* Iconos limpios dentro del CRT */
+  .desktop-icons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 6px;
+    width: 100%;
+    padding: 10px 8px 46px;
+    overflow-y: auto;
+    align-content: start;
+  }
+
+  .desktop-icon {
+    min-height: 64px;
+    padding: 4px 2px;
+  }
+
+  .icon-box {
+    font-size: 1.5rem;
+  }
+
+  .icon-name {
+    font-size: 0.65rem;
+    word-break: break-word;
+  }
+
+  /* Ventanas con margen interno respecto al marco CRT */
+  #windows-layer {
+    inset: 26px 0 36px 0;
+  }
+
+  .xp-window {
+    top: 10px !important;
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 10px !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+  }
+
+  .window-titlebar {
+    cursor: default;
+    padding: 6px 8px;
+  }
+
+  .win-btn {
+    width: 24px;
+    height: 24px;
+    font-size: 0.9rem;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .yt-player-wrap {
+    aspect-ratio: auto;
+    height: 190px;
+  }
+
+  .taskbar {
+    height: 36px;
+  }
 }
