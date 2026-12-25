@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para ti ♥</title>
+  <link rel="stylesheet" href="estilos/estilos.css" />
+</head>
+<body>
+
+  <!-- PANTALLA 1: INTRO 3D FLORES PIXEL ART -->
+  <section id="intro-screen" class="screen active">
+    <canvas id="flower-canvas"></canvas>
+    <div id="intro-text" class="intro-text">
+      <span class="for-label">para</span>
+      <h1 id="recipient-name">Vanessa</h1>
+    </div>
+    <button id="skip-intro-btn" class="ghost-btn" type="button">Saltar</button>
+  </section>
+
+  <!-- PANTALLA 2: MONITOR RETRO + USB -->
+  <section id="usb-screen" class="screen">
+    <div class="usb-header">
+      <p class="small-subtitle">De la memoria de <span id="sender-name">José</span></p>
+      <h2>Conéctalo para ver qué hay dentro</h2>
+    </div>
+
+    <div class="desk-scene">
+      <!-- Monitor CRT -->
+      <div id="monitor-dropzone" class="monitor-wrap">
+        <div class="monitor-body">
+          <div class="monitor-screen" id="monitor-screen">
+            <div class="monitor-glare"></div>
+            <div class="monitor-boot-text" id="monitor-boot-text"></div>
+          </div>
+          <div class="monitor-controls">
+            <div class="monitor-slot"></div>
+            <div class="monitor-btns">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="monitor-power"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Memoria USB arrastrable -->
+      <div id="usb-stick" class="usb-container" draggable="true">
+        <div class="usb-svg-wrap">
+          <div class="usb-plug"></div>
+          <div class="usb-body">
+            <div class="usb-face">
+              <span class="eye"></span>
+              <span class="smile"></span>
+              <span class="eye"></span>
+            </div>
+            <div class="usb-blush left"></div>
+            <div class="usb-blush right"></div>
+          </div>
+        </div>
+        <p class="usb-label">una memoria USB para Vanessa</p>
+        <span class="usb-hint">arrástralo al monitor (o haz clic)</span>
+      </div>
+    </div>
+
+    <div class="desk-table"></div>
+  </section>
+
+  <!-- PANTALLA 3: ESCRITORIO DENTRO DEL MONITOR CRT COMPLETO -->
+  <section id="desktop-screen" class="screen">
+    <div class="desk-monitor-scene">
+      <div class="crt-assembly">
+        <div class="crt-frame">
+          <!-- Pantalla interior donde vive el escritorio -->
+          <div class="crt-display" id="crt-display">
+            <div class="crt-glass-glare"></div>
+
+            <div class="wallpaper">
+              <div class="sky"></div>
+              <div class="clouds"></div>
+              <div class="hill hill-back"></div>
+              <div class="hill hill-front"></div>
+            </div>
+
+            <div class="top-bar-label">una memoria USB para Vanessa</div>
+
+            <!-- Iconos del escritorio -->
+            <div class="desktop-icons">
+              <button class="desktop-icon" data-window="win-letter" type="button">
+                <span class="icon-box">📄</span>
+                <span class="icon-name">Cartita.txt</span>
+              </button>
+              <button class="desktop-icon" data-window="win-heart" type="button">
+                <span class="icon-box">💗</span>
+                <span class="icon-name">Love.exe</span>
+              </button>
+              <button class="desktop-icon" data-window="win-photos" type="button">
+                <span class="icon-box">🖼️</span>
+                <span class="icon-name">Fotos</span>
+              </button>
+              <button class="desktop-icon" data-window="win-song" type="button">
+                <span class="icon-box">🎵</span>
+                <span class="icon-name">Nuestra canción</span>
+              </button>
+              <button class="desktop-icon" data-window="win-voice" type="button">
+                <span class="icon-box">🎙️</span>
+                <span class="icon-name">Grabadora de voz</span>
+              </button>
+              <button class="desktop-icon" data-window="win-map" type="button">
+                <span class="icon-box">🗺️</span>
+                <span class="icon-name">El principio</span>
+              </button>
+              <button class="desktop-icon" data-window="win-future" type="button">
+                <span class="icon-box">✨</span>
+                <span class="icon-name">Planes a futuro</span>
+              </button>
+            </div>
+
+            <!-- Capa de ventanas (todas cerradas al entrar) -->
+            <div id="windows-layer">
+              <!-- Ventana: letter.txt -->
+              <div id="win-letter" class="xp-window" style="top: 46px; left: 190px; width: 380px;">
+                <div class="window-titlebar">
+                  <span>Cartita.txt</span>
+                  <div class="window-controls">
+                    <button class="win-btn close-btn" data-close="win-letter" type="button">×</button>
+                  </div>
+                </div>
+                <div class="window-content letter-content">
+                  <p>Vanessita,</p>
+                  <p>
+                    Cuando era mas pequeño, no me interesaba en tener alguna relación, ni quien queria que sea mi pareja o esas cosas,
+                    pero desde el primer día que te vi, sinceramente me dejaste flechado, con ese cabello ondulado que nunca me cansare de ver,
+                    esos ojitos chinitos que me robaron el corazón y esos oyuelos tan unicos y hermosos que tienes :3, cuando empezamos a hablar en primero,
+                    y nos fuimos conociendo mejor, empecé a amarte aun más, saber que compartiamos gustos por los jueguitos me ponia muy feliz,
+                    cada conversación que teniamos, cada experiencia que tuvimos y todos los momentos que pasamos lo tengo muy guardado en mi mente y corazon 💓
+                    A pesar del distanciamiento que nos dimos a desde segundo, yo siempre te tuve presente, como ahora te digo, me preocupaba si te pasaba algo
+                    y buscaba la forma de saber que es, para ver si te podia ayudar de manera indirecta, ya que no tenia el valor de acercarme, y si veia feliz
+                    por cumplir alguna meta que te propusiste, me ponia de muy buen humor. Desde siempre me importaste y ahora mas que nunca, eres una de las
+                    personas mas valiosas que tengo, y no pienso alejarme de ti, se que, aunque no queramos, pasaremos por momentos dificiles,
+                    y te lo prometo que en esos momentos no me alejare de ti, estaremos juntos en todas las situaciones que nos ponga la vida, aunque a veces
+                    no pueda ser fisicamente, si necesitas desahogarte o decir lo que sientes en esos momentos, siempre podras contar comigo
+                    Te elegi a ti y siempre te escojere. Nunca pienses que tienes que competir con otras personas para ganarte mi cariño, tampoco te compares
+                    con otras personas buscando defectos en ti. Yo te eleji porque amo cada parte de ti, todas tus versiones, tus personalidades, tus gustos y todo
+                    lo que te hace ser tu, eres unica a tu manera, y eso a mi me encanta, porque nunca existira una persona tan maravillosa como tu en este mundo.
+                  </p>
+                  <p>
+                    Nunca dudes de todo el amor que siento por ti
+                    Ai lobe jou veivi
+                  </p>
+                  <p class="signature">— Joshelon pishilon ♥</p>
+                </div>
+              </div>
+
+              <!-- Ventana: heart.exe -->
+              <div id="win-heart" class="xp-window" style="top: 150px; left: 310px; width: 300px;">
+                <div class="window-titlebar">
+                  <span>Love.exe</span>
+                  <div class="window-controls">
+                    <button class="win-btn close-btn" data-close="win-heart" type="button">×</button>
+                  </div>
+                </div>
+                <div class="window-content heart-content">
+                  <div class="heart-row">
+                    <span class="big-heart">💖</span>
+                    <p>
+                      <strong>Love.exe esta ejecutandose</strong><br />
+                      Instalando abrazos... Hecho!.<br />
+                      Advertencia: eres sumamente amado, y este programa no puede cerrarse en tu corazón.
+                    </p>
+                  </div>
+                  <div class="dialog-actions">
+                    <button class="retro-btn close-btn" data-close="win-heart" type="button">aww, ok</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ventana: photos -->
+              <div id="win-photos" class="xp-window" style="top: 56px; left: 160px; width: 420px;">
+                <div class="window-titlebar">
+                  <span id="photo-window-title">Fotos</span>
+                  <div class="window-controls">
+                    <button class="win-btn close-btn" data-close="win-photos" type="button">×</button>
+                  </div>
+                </div>
+                <div class="window-content">
+                  <div id="photo-grid" class="photo-grid"></div>
+
+                  <div id="photo-viewer" class="photo-viewer hidden">
+                    <div class="photo-frame" id="photo-frame">
+                      <span id="photo-placeholder-text">photo_01.jpg (tu foto aquí)</span>
+                    </div>
+                    <div class="viewer-controls">
+                      <button class="retro-btn" id="back-to-grid-btn" type="button">← volver</button>
+                      <div>
+                        <button class="retro-btn" id="prev-photo-btn" type="button">‹</button>
+                        <span id="photo-counter">1 / 6</span>
+                        <button class="retro-btn" id="next-photo-btn" type="button">›</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ventana: our song (VIDEO LOCAL MP4) -->
+              <div id="win-song" class="xp-window" style="top: 86px; left: 210px; width: 410px;">
+                <div class="window-titlebar">
+                  <span>Nuestra canción</span>
+                  <div class="window-controls">
+                    <button class="win-btn close-btn" data-close="win-song" type="button">×</button>
+                  </div>
+                </div>
+                <div class="window-content">
+                  <p class="song-note">2:12 AM — Rauw Alejandro. La escucho y siempre pienso en ti.</p>
+                  <div class="yt-player-wrap">
+                    <video id="song-video" controls preload="metadata" playsinline>
+                      <source src="videos/raw.mp4" type="video/mp4" />
+                      Tu navegador no soporta video HTML5.
+                    </video>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ventana: voice memo -->
+              <div id="win-voice" class="xp-window" style="top: 180px; left: 200px; width: 340px;">
+                <div class="window-titlebar">
+                  <span>Grabadora de voz</span>
+                  <div class="window-controls">
+                    <button class="win-btn close-btn" data-close="win-voice" type="button">×</button>
+                  </div>
+                </div>
+                <div class="window-content voice-content">
+                  <div class="voice-row">
+                    <button id="play-voice-btn" class="play-circle" type="button">▶</button>
+                    <div class="waveform" id="waveform"></div>
+                    <span id="voice-time" class="voice-time">0:00 / 0:00</span>
+                  </div>
+                  <audio id="voice-audio" preload="metadata">
+                    <source src="videos/audio.mp3" type="audio/mpeg" />
+                  </audio>
+                </div>
+              </div>
+
+              <!-- Ventana: memory map -->
+              <div id="win-map" class="xp-window" style="top: 90px; left: 280px; width: 340px;">
+                <div class="window-titlebar">
+                  <span>El principio</span>
+                  <div class="window-controls">
+                    <button class="win-btn close-btn" data-close="win-map" type="button">×</button>
+                  </div>
+                </div>
+                <div class="window-content map-content">
+                  <div class="fake-map">
+                    <button class="map-pin" id="map-pin-btn" title="Ver recuerdo" type="button">📍</button>
+                    <div class="map-card hidden" id="map-card">
+                      <div class="map-card-img">
+                        <img src="imagenes/salida.jpg" alt="Nuestra primera salida" />
+                      </div>
+                      <small>DICIEMBRE 17, 2026</small>
+                      <strong>Nuestra primera salida publica :3</strong>
+                      <span>Huancayo, Perú</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ventana: future plans -->
+              <div id="win-future" class="xp-window" style="top: 120px; left: 250px; width: 280px;">
+                <div class="window-titlebar">
+                  <span>Planes a futuro</span>
+                  <div class="window-controls">
+                    <button class="win-btn close-btn" data-close="win-future" type="button">×</button>
+                  </div>
+                </div>
+                <div class="window-content letter-content">
+                  <ul class="plans-list">
+                    <li>☐ Mirar un atardecer juntos</li>
+                    <li>☐ Irnos de viaje</li>
+                    <li>☐ Cocinar una cena desde cero</li>
+                    <li>☐ Tomarnos mil fotos más</li>
+                    <li>☐ Formar una linda familia</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Barra de tareas (dentro de la pantalla del monitor) -->
+            <footer class="taskbar">
+              <button id="start-btn" class="start-btn" type="button">Inicio</button>
+              <div id="taskbar-tabs" class="taskbar-tabs"></div>
+              <div class="taskbar-clock" id="taskbar-clock">12:00 PM</div>
+            </footer>
+          </div>
+
+          <!-- Controles inferiores del monitor CRT -->
+          <div class="crt-controls">
+            <div class="crt-slot"></div>
+            <div class="crt-btns">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="crt-power-led"></div>
+          </div>
+        </div>
+
+        <!-- Soporte / Base del monitor -->
+        <div class="crt-stand-neck"></div>
+        <div class="crt-stand-base"></div>
+        <div class="crt-desk-shadow"></div>
+      </div>
+    </div>
+
+    <div class="desk-table-bg"></div>
+  </section>
+
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
